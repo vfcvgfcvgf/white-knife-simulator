@@ -91,6 +91,7 @@ export function isPorted(entry) {
   if (c === 13 && entry.phase === 2) return hasControllerType(104) && hasControllerType(154);
   if (c === 13 && entry.phase === 3) return hasControllerType(104) && hasControllerType(151);
   if (c === 3) return hasControllerType(106);
+  if (c === 101) return hasControllerType(106) && hasControllerType(153);
   if (c === 5) return hasControllerType(104);
   if (c === 12) return hasControllerType(152) && hasControllerType(151);
   if (c === 17 || c === 112) return hasControllerType(151);
@@ -543,6 +544,17 @@ export function spawnAttack(r, entry, knight) {
         dc.difficulty = difficulty;
         r.g.invc = 1;
       }
+    } else if (choice === 101) {
+      // Side B Rising Abyss: "underboxattack" plus "sword tunnel new"
+      let dc = spawner();
+      dc.type = 106;
+      dc.damage = 103;
+      r.g.invc = 1;
+      dc = spawner();
+      dc.type = 153;
+      dc.difficulty = 10;
+      dc.damage = 62;
+      turntimer(r, 240);
     } else if (choice === 3) {
       if (phase === 1) {
         const dc = spawner();

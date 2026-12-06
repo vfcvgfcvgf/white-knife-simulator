@@ -172,7 +172,7 @@ export function createRoom(ctx = {}) {
     // begin step -> alarms -> step -> motion -> end step -> animation.
     step() {
       r.frame++;
-      const list = r.instances.slice();
+      let list = r.instances.slice();
       for (const i of list) if (!i.dead) r.fire(i, 'beginStep');
       for (const i of list) {
         if (i.dead) continue;
@@ -184,6 +184,10 @@ export function createRoom(ctx = {}) {
         }
       }
       for (const i of list) if (!i.dead) { i.xprevious = i.x; i.yprevious = i.y; r.fire(i, 'step'); }
+      // Instances made during the Step events skip their own Step this
+      // frame but take part in everything after it (motion, collisions,
+      // End Step), as in GameMaker.
+      list = r.instances.slice();
       for (const i of list) {
         if (i.dead) continue;
         // Built-in motion: friction, gravity, then move.
